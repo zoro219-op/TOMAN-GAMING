@@ -300,6 +300,7 @@ h2 span,
 }
 
 
+
 /* ==============================
    5. GAMES SECTION
 ================================ */
@@ -342,6 +343,7 @@ h2 span,
     border-color: var(--purple);
 }
 
+/* Game image container */
 .game-image {
     height: 260px;
     position: relative;
@@ -350,32 +352,48 @@ h2 span,
     align-items: flex-end;
     padding: 20px;
     overflow: hidden;
-    background-size: cover;
-    background-position: center;
+    isolation: isolate;
 }
 
-.game-one {
-    background-image:
-        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
-        linear-gradient(135deg, #40245f, #101a35);
+/* Actual game cover image */
+.game-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.5s ease;
 }
 
-.game-two {
-    background-image:
-        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
-        linear-gradient(135deg, #12465c, #17102b);
+/* Dark gradient overlay */
+.game-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.05)
+    );
+    z-index: 1;
+    pointer-events: none;
 }
 
-.game-three {
-    background-image:
-        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
-        linear-gradient(135deg, #5a233f, #181020);
+.game-card:hover .game-cover {
+    transform: scale(1.07);
+}
+
+.game-number,
+.game-category {
+    position: relative;
+    z-index: 2;
 }
 
 .game-number {
     font-family: var(--font-heading);
     font-size: 35px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .game-category {
@@ -398,6 +416,7 @@ h2 span,
     color: var(--gray);
     font-size: 12px;
 }
+
 
 
 /* ==============================
