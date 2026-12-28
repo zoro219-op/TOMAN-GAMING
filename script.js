@@ -82,7 +82,7 @@ const copyright = document.querySelector(".copyright");
 
 if (copyright) {
     copyright.innerHTML =
-        `© ${new Date().getFullYear()} Nexus Interactive. All rights reserved.`;
+        `© ${new Date().getFullYear()} TOMAN Interactive. All rights reserved.`;
 }
 
 
@@ -90,7 +90,7 @@ if (copyright) {
    5. INITIALIZATION
 ================================ */
 
-console.log("NEXUS INTERACTIVE website loaded successfully!");
+console.log("TOMAN INTERACTIVE website loaded successfully!");
 
 
 /* ==============================
