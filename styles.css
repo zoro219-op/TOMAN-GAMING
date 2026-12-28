@@ -793,3 +793,24 @@ h2 span,
 .toggle-password:hover {
     color: var(--purple-light);
 }
+
+.game-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+}
+
+.game-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-number,
+.game-category {
+    position: relative;
+    z-index: 1;
+}
