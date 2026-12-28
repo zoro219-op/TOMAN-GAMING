@@ -1,0 +1,795 @@
+
+/* ==============================
+   1. GLOBAL STYLES
+================================ */
+
+:root {
+    --bg-dark: #08080d;
+    --bg-light: #101018;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --white: #ffffff;
+    --gray: #a1a1aa;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Orbitron', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+.section-padding {
+    padding: 110px 0;
+}
+
+.eyebrow {
+    color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+h2 span,
+.hero h1 span {
+    color: var(--purple-light);
+}
+
+
+/* ==============================
+   2. NAVIGATION
+================================ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8, 8, 13, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--gray);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple-light);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 5px;
+    background: white;
+}
+
+
+/* ==============================
+   3. HERO SECTION
+================================ */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 75% 40%, rgba(115, 35, 190, 0.25), transparent 45%),
+        linear-gradient(120deg, #08080d 35%, #171020 100%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: 8%;
+    top: 20%;
+    border: 1px solid rgba(192, 132, 252, 0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 80px rgba(168, 85, 247, 0.12),
+        inset 0 0 80px rgba(168, 85, 247, 0.08);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 13, 0.95),
+        transparent
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 75px;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: -3px;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--purple-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+}
+
+.btn-secondary {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    border-color: var(--purple-light);
+    color: var(--purple-light);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   4. ABOUT SECTION
+================================ */
+
+.about {
+    background: var(--bg-light);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-text p:not(.eyebrow) {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--purple-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.visual-box {
+    min-height: 380px;
+    background:
+        radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 65%),
+        linear-gradient(135deg, #171020, #0c0c14);
+    border: 1px solid rgba(192, 132, 252, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-symbol {
+    font-family: var(--font-heading);
+    font-size: 170px;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--purple-light);
+}
+
+.visual-box p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+}
+
+
+/* ==============================
+   5. GAMES SECTION
+================================ */
+
+.games {
+    background: var(--bg-dark);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.section-heading > p {
+    max-width: 300px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    padding-bottom: 25px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--bg-light);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: 0.35s ease;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--purple);
+}
+
+.game-image {
+    height: 260px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.game-one {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
+        linear-gradient(135deg, #40245f, #101a35);
+}
+
+.game-two {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
+        linear-gradient(135deg, #12465c, #17102b);
+}
+
+.game-three {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.8), transparent),
+        linear-gradient(135deg, #5a233f, #181020);
+}
+
+.game-number {
+    font-family: var(--font-heading);
+    font-size: 35px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.game-category {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--purple-light);
+}
+
+.game-info {
+    padding: 25px;
+}
+
+.game-info h3 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.game-info p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* ==============================
+   6. CULTURE SECTION
+================================ */
+
+.culture {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(128, 55, 190, 0.3), transparent 50%),
+        #100c18;
+}
+
+.culture-content {
+    text-align: center;
+    max-width: 750px;
+}
+
+.culture-content > p:not(.eyebrow) {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 30px;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   7. CAREERS SECTION
+================================ */
+
+.careers {
+    background: var(--bg-light);
+    text-align: center;
+}
+
+.careers-content {
+    max-width: 750px;
+}
+
+.careers-content > p:not(.eyebrow) {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+
+/* ==============================
+   8. FOOTER
+================================ */
+
+.footer {
+    padding: 45px 0;
+    background: #060609;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+.copyright {
+    text-align: right;
+}
+
+
+/* ==============================
+   9. SCROLL REVEAL ANIMATION
+================================ */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==============================
+   10. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 850px) {
+
+    .menu-toggle {
+        display: block;
+        z-index: 1001;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #101018;
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading > p {
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        letter-spacing: -2px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-image {
+        height: 230px;
+    }
+
+    .visual-box {
+        min-height: 280px;
+    }
+
+    .visual-symbol {
+        font-size: 120px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .copyright {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.header.scrolled {
+    background: rgba(8, 8, 13, 0.97);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ==============================
+   11. LOGIN / SIGNUP MODAL
+================================ */
+
+.auth-open {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-open:hover {
+    background: var(--purple-light);
+}
+
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.auth-modal.show {
+    display: flex;
+}
+
+.auth-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: #11111b;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+    animation: authAppear 0.3s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header p {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #30303a;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 13px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--gray);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.auth-tab.active {
+    color: var(--purple-light);
+    border-bottom-color: var(--purple);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form[hidden] {
+    display: none;
+}
+
+.auth-form label {
+    color: #d4d4d8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 14px;
+    background: #1b1b28;
+    border: 1px solid #333342;
+    outline: none;
+    color: white;
+    font-family: inherit;
+}
+
+.auth-form input:focus {
+    border-color: var(--purple);
+}
+
+.auth-submit {
+    width: 100%;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.auth-message {
+    color: var(--purple-light);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+    min-height: 16px;
+}
+
+.auth-note {
+    color: var(--gray);
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+@media (max-width: 850px) {
+    .auth-open {
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 450px) {
+    .auth-box {
+        padding: 35px 22px;
+    }
+}
+
+/* Password visibility toggle */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.toggle-password:hover {
+    color: var(--purple-light);
+}
