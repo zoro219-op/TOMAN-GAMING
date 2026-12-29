@@ -1,322 +1,141 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nexus Interactive - Creating immersive gaming experiences.">
-    <title>Nexus Interactive | Gaming Beyond Limits</title>
-
+    <title>TOMAN | Gaming Beyond Limits</title>
     <link rel="stylesheet" href="styles.css">
-
-    <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <header class="header">
-        <nav class="navbar container">
-            <a href="#home" class="logo">TOMAN<span>.</span></a>
+<header class="navbar">
+    <a href="index.html" class="logo">TOMAN<span>.</span></a>
 
-            <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    <button class="menu-toggle" id="menuToggle">☰</button>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#games">Our Games</a></li>
-                <li><a href="#culture">Our Culture</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li>
-    <button class="auth-open" id="openAuth">LOGIN / SIGN UP</button>
-</li>
-            </ul>
-        </nav>
-    </header>
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="games.html">Games</a>
+        <a href="culture.html">Culture</a>
+        <a href="careers.html">Careers</a>
+        <button id="themeToggle">☀</button>
+        <button class="nav-login" data-open-auth>LOGIN / SIGN UP</button>
+    </nav>
+</header>
 
-    <main>
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">WELCOME TO TOMAN GAMING</p>
+            <h1>GAMING<br>BEYOND <span>LIMITS.</span></h1>
+            <p>We create experiences that push the boundaries of imagination, technology and gaming.</p>
+            <a href="games.html" class="btn">EXPLORE OUR GAMES</a>
+        </div>
+    </section>
 
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-            <div class="hero-overlay"></div>
+    <section class="section">
+        <p class="eyebrow">WHO WE ARE</p>
+        <h2>WE BUILD WORLDS.</h2>
+        <p class="section-description">
+            TOMAN is driven by creativity, innovation and a passion
+            for creating unforgettable gaming experiences.
+        </p>
+        <a href="about.html" class="text-link">DISCOVER TOMAN →</a>
+    </section>
 
-            <div class="hero-content container reveal">
-                <p class="eyebrow">WELCOME TO TOMAN INTERACTIVE</p>
+    <section class="section alternate">
+        <p class="eyebrow">OUR UNIVERSE</p>
+        <h2>EXPLORE OUR GAMES.</h2>
 
-                <h1>
-                    GAMING<br>
-                    BEYOND <span>LIMITS.</span>
-                </h1>
+        <div class="cards">
+            <article class="game-card">
+                <div class="game-image">01</div>
+                <h3>Action Games</h3>
+                <p>Experience action without boundaries.</p>
+            </article>
 
-                <p class="hero-description">
-                    We create immersive worlds, unforgettable experiences
-                    and games that bring imagination to life.
-                </p>
+            <article class="game-card">
+                <div class="game-image">02</div>
+                <h3>Adventure Games</h3>
+                <p>Discover worlds full of possibilities.</p>
+            </article>
 
-                <div class="hero-buttons">
-                    <a href="#games" class="btn btn-primary">Explore Games</a>
-                    <a href="#about" class="btn btn-secondary">Discover Us</a>
-                </div>
-            </div>
+            <article class="game-card">
+                <div class="game-image">03</div>
+                <h3>Multiplayer Games</h3>
+                <p>Connect, compete and conquer.</p>
+            </article>
+        </div>
 
-            <div class="hero-bottom">
-                <span>CREATE. PLAY. EXPERIENCE.</span>
-                <span>SCROLL TO EXPLORE ↓</span>
-            </div>
-        </section>
+        <a href="games.html" class="text-link">VIEW ALL GAMES →</a>
+    </section>
 
-        <!-- About Section -->
-        <section class="about section-padding" id="about">
-            <div class="container about-grid">
+    <section class="section">
+        <p class="eyebrow">BE PART OF SOMETHING BIGGER</p>
+        <h2>CREATE THE FUTURE.</h2>
+        <p class="section-description">
+            Bring your talent and creativity to a team that loves gaming.
+        </p>
+        <a href="careers.html" class="btn">EXPLORE CAREERS</a>
+    </section>
+</main>
 
-                <div class="about-text reveal">
-                    <p class="eyebrow">WHO WE ARE</p>
-                    <h2>WE BUILD WORLDS.<br><span>NOT JUST GAMES.</span></h2>
+<footer>
+    <a href="index.html" class="logo">TOMAN<span>.</span></a>
+    <p>Gaming Beyond Limits.</p>
+    <p>© 2026 TOMAN Gaming. All rights reserved.</p>
+</footer>
 
-                    <p>
-                        At TOMAN Interactive, we believe gaming is more than
-                        entertainment. It is a way to connect people,
-                        inspire creativity and tell extraordinary stories.
-                    </p>
-
-                    <p>
-                        Our passion for innovation drives us to create
-                        experiences that players remember.
-                    </p>
-
-                    <a href="#culture" class="text-link">Discover Our World ↗</a>
-                </div>
-
-                <div class="about-visual reveal">
-                    <div class="visual-box">
-                        <span class="visual-symbol">T</span>
-                        <p>IMAGINATION HAS NO LIMITS</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Games Section -->
-        <section class="games section-padding" id="games">
-            <div class="container">
-
-                <div class="section-heading reveal">
-                    <div>
-                        <p class="eyebrow">OUR CREATIONS</p>
-                        <h2>EXPLORE OUR <span>GAMES.</span></h2>
-                    </div>
-                    <p>
-                        Every game is a new universe waiting to be explored.
-                    </p>
-                </div>
-
-                <div class="games-grid">
-
-                   <article class="game-card reveal">
-                       <div class="game-image game-one">
-
-                           <img
-                               src="https://images.unsplash.com/photo-1697325320142-28beaededbf3?auto=format&fit=crop&w=1200&q=80"
-                               alt="Project Odyssey space adventure"
-                               class="game-cover"
-                           >
-
-                           <span class="game-number">01</span>
-                           <span class="game-category">ACTION / ADVENTURE</span>
-
-                       </div>
-
-    <div class="game-info">
-        <h3>PROJECT ODYSSEY</h3>
-        <p>Enter the unknown. Shape your destiny.</p>
-    </div>
-</article>
-
-<article class="game-card reveal">
-    <div class="game-image game-two">
-
-        <img
-            src="https://images.unsplash.com/photo-1558009624-d1449e45e8b6?auto=format&fit=crop&w=1200&q=80"
-            alt="Neon Frontier futuristic cyberpunk city"
-            class="game-cover"
-        >
-
-        <span class="game-number">02</span>
-        <span class="game-category">SCI-FI / ACTION</span>
-
-    </div>
-
-    <div class="game-info">
-        <h3>NEON FRONTIER</h3>
-        <p>The future is yours to conquer.</p>
-    </div>
-</article>
-
-<article class="game-card reveal">
-    <div class="game-image game-three">
-
-        <img
-            src="https://images.unsplash.com/photo-1684431541285-9c04ee17eee8?auto=format&fit=crop&w=1200&q=80"
-            alt="Shadow Realm dark fantasy castle"
-            class="game-cover"
-        >
-
-        <span class="game-number">03</span>
-        <span class="game-category">DARK FANTASY / RPG</span>
-
-    </div>
-
-    <div class="game-info">
-        <h3>SHADOW REALM</h3>
-        <p>Embrace the darkness. Become the legend.</p>
-    </div>
-</article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Culture Section -->
-        <section class="culture section-padding" id="culture">
-            <div class="container culture-content reveal">
-                <p class="eyebrow">LIFE AT TOMAN</p>
-
-                <h2>CREATIVITY IS OUR<br><span>SUPERPOWER.</span></h2>
-
-                <p>
-                    Great games are created by passionate people.
-                    We believe in collaboration, creativity and pushing
-                    boundaries together.
-                </p>
-
-                <a href="#careers" class="btn btn-primary">Meet Our Vision</a>
-            </div>
-        </section>
-
-        <!-- Careers Section -->
-        <section class="careers section-padding" id="careers">
-            <div class="container careers-content reveal">
-                <p class="eyebrow">BUILD THE FUTURE WITH US</p>
-
-                <h2>YOUR NEXT LEVEL<br>STARTS <span>HERE.</span></h2>
-
-                <p>
-                    Have the passion to create something extraordinary?
-                    Become part of our journey.
-                </p>
-
-                <a href="mailto:#"
-                    class="btn btn-primary">Join Our Team ↗</a>
-            </div>
-        </section>
-
-    </main>
-
-    
-<!-- Authentication Modal -->
-<div class="auth-modal" id="authModal">
-
+<!-- AUTHENTICATION POPUP -->
+<div class="auth-overlay" id="authOverlay">
     <div class="auth-box">
 
-        <button class="auth-close" id="closeAuth"
-            aria-label="Close">&times;</button>
+        <button class="close-auth" id="closeAuth">×</button>
 
-        <div class="auth-header">
-            <a href="#home" class="logo">TOMAN<span>.</span></a>
-            <p>ENTER THE WORLD OF GAMING</p>
-        </div>
+        <h2>TOMAN<span>.</span></h2>
+        <p class="auth-subtitle">ENTER THE WORLD OF GAMING</p>
 
         <div class="auth-tabs">
-            <button class="auth-tab active" id="loginTab">
-                LOGIN
-            </button>
-
-            <button class="auth-tab" id="signupTab">
-                SIGN UP
-            </button>
+            <button id="loginTab" class="auth-tab active">LOGIN</button>
+            <button id="signupTab" class="auth-tab">SIGN UP</button>
         </div>
 
-        <!-- Login Form -->
-        <form id="loginForm" class="auth-form">
-
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email" required>
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
 
             <label>Password</label>
-<div class="password-wrapper">
-    <input type="password" id="loginPassword"
-        placeholder="Enter your password" required>
-    <button type="button" class="toggle-password"
-        data-target="loginPassword" aria-label="Show password">
-        <i class="fa-regular fa-eye"></i>
-    </button>
-</div>
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword" required>
+                <button type="button" class="toggle-password"
+                    data-target="loginPassword">Show</button>
+            </div>
 
-            <button type="submit" class="btn btn-primary auth-submit">
-                LOGIN
-            </button>
-
+            <button type="submit" class="btn form-btn">LOGIN</button>
         </form>
 
-        <!-- Signup Form -->
-        <form id="signupForm" class="auth-form" hidden>
-
+        <form id="signupForm" hidden>
             <label>Full Name</label>
-            <input type="text" placeholder="Enter your name" required>
+            <input type="text" placeholder="Enter name" required>
 
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email" required>
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
 
             <label>Password</label>
-<div class="password-wrapper">
-    <input type="password" id="signupPassword"
-        placeholder="Create a password" minlength="8" required>
-    <button type="button" class="toggle-password"
-        data-target="signupPassword" aria-label="Show password">
-        <i class="fa-regular fa-eye"></i>
-    </button>
-</div>
+            <div class="password-wrapper">
+                <input type="password" id="signupPassword"
+                    minlength="8" required>
+                <button type="button" class="toggle-password"
+                    data-target="signupPassword">Show</button>
+            </div>
 
-            <button type="submit" class="btn btn-primary auth-submit">
-                CREATE ACCOUNT
-            </button>
-
+            <button type="submit" class="btn form-btn">CREATE ACCOUNT</button>
         </form>
-
-        <p class="auth-message" id="authMessage" aria-live="polite"></p>
-
-        <p class="auth-note">
-            By continuing, you agree to our Terms & Privacy Policy.
-        </p>
 
     </div>
 </div>
 
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <a href="#home" class="logo">TOMAN<span>.</span></a>
-
-            <p>Creating experiences beyond imagination.</p>
-
-            <p class="copyright">
-                © 2026 TOMAN Interactive. All rights reserved.
-            </p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
