@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture | TOMAN Gaming</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">TOMAN<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="games.html">Games</a>
+        <a href="culture.html">Culture</a>
+        <a href="careers.html">Careers</a>
+        <button id="themeToggle">☀</button>
+        <button class="nav-login" data-open-auth>LOGIN / SIGN UP</button>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">LIFE AT TOMAN</p>
+        <h1>OUR <span>CULTURE.</span></h1>
+        <p>Great games begin with great people, collaboration and creativity.</p>
+    </section>
+
+    <section class="section">
+        <h2>MORE THAN GAMING.</h2>
+        <p class="section-description">
+            We believe in creating an environment where people
+            can share ideas, learn from each other and bring
+            their creativity to life.
+        </p>
+    </section>
+
+    <section class="section alternate">
+        <div class="cards">
+            <article class="game-card">
+                <h3>Creativity</h3>
+                <p>We encourage fresh ideas and innovative thinking.</p>
+            </article>
+
+            <article class="game-card">
+                <h3>Teamwork</h3>
+                <p>We believe great achievements come from working together.</p>
+            </article>
+
+            <article class="game-card">
+                <h3>Growth</h3>
+                <p>We continuously learn, improve and challenge ourselves.</p>
+            </article>
+
+            <article class="game-card">
+                <h3>Passion</h3>
+                <p>We put enthusiasm and dedication into everything we create.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a href="index.html" class="logo">TOMAN<span>.</span></a>
+    <p>Gaming Beyond Limits.</p>
+    <p>© 2026 TOMAN Gaming. All rights reserved.</p>
+</footer>
+
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+        <button class="close-auth" id="closeAuth">×</button>
+        <h2>TOMAN<span>.</span></h2>
+        <p class="auth-subtitle">ENTER THE WORLD OF GAMING</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="auth-tab active">LOGIN</button>
+            <button id="signupTab" class="auth-tab">SIGN UP</button>
+        </div>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword" required>
+                <button type="button" class="toggle-password" data-target="loginPassword">Show</button>
+            </div>
+            <button type="submit" class="btn form-btn">LOGIN</button>
+        </form>
+
+        <form id="signupForm" hidden>
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter name" required>
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="signupPassword" minlength="8" required>
+                <button type="button" class="toggle-password" data-target="signupPassword">Show</button>
+            </div>
+            <button type="submit" class="btn form-btn">CREATE ACCOUNT</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
