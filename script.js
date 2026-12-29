@@ -1,207 +1,213 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-/* ==============================
-   1. MOBILE NAVIGATION
-================================ */
+    // =========================
+    // THEME TOGGLE
+    // =========================
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+    const themeToggle = document.getElementById("themeToggle");
 
-// Open and close mobile menu
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
+    const savedTheme = localStorage.getItem("toman-theme") || "dark";
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-});
+    document.documentElement.setAttribute("data-theme", savedTheme);
 
-// Close menu after clicking a navigation link
-const navItems = document.querySelectorAll(".nav-links a");
+    if (themeToggle) {
+        themeToggle.textContent = savedTheme === "dark" ? "☀" : "☾";
 
-navItems.forEach((link) => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            document.documentElement.setAttribute("data-theme", newTheme);
+
+            localStorage.setItem("toman-theme", newTheme);
+
+            themeToggle.textContent = newTheme === "dark" ? "☀" : "☾";
+
+        });
+    }
+
+
+    // =========================
+    // MOBILE NAVIGATION
+    // =========================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+            });
+        });
+
+    }
+
+
+    // =========================
+    // ACTIVE NAVIGATION LINK
+    // =========================
+
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+        }
+
     });
-});
 
 
-/* ==============================
-   2. SCROLL REVEAL ANIMATION
-================================ */
+    // =========================
+    // AUTHENTICATION POPUP
+    // =========================
 
-const revealElements = document.querySelectorAll(".reveal");
+    const authOverlay = document.getElementById("authOverlay");
+    const closeAuth = document.getElementById("closeAuth");
 
-const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
+    const openAuthButtons =
+        document.querySelectorAll("[data-open-auth]");
 
-        entries.forEach((entry) => {
+    openAuthButtons.forEach(function (button) {
 
-            if (entry.isIntersecting) {
+        button.addEventListener("click", function () {
 
-                entry.target.classList.add("active");
-
-                // Stop observing once the element appears
-                observer.unobserve(entry.target);
+            if (authOverlay) {
+                authOverlay.classList.add("show");
             }
 
         });
 
-    },
-    {
-        threshold: 0.15
-    }
-);
+    });
 
-// Observe every reveal element
-revealElements.forEach((element) => {
-    revealObserver.observe(element);
-});
+    if (closeAuth && authOverlay) {
 
+        closeAuth.addEventListener("click", function () {
+            authOverlay.classList.remove("show");
+        });
 
-/* ==============================
-   3. NAVBAR SCROLL EFFECT
-================================ */
+        authOverlay.addEventListener("click", function (event) {
 
-const header = document.querySelector(".header");
+            if (event.target === authOverlay) {
+                authOverlay.classList.remove("show");
+            }
 
-window.addEventListener("scroll", () => {
+        });
 
-    if (window.scrollY > 50) {
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
     }
 
-});
 
+    // =========================
+    // LOGIN / SIGNUP TABS
+    // =========================
 
-/* ==============================
-   4. CURRENT YEAR IN FOOTER
-================================ */
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
 
-const copyright = document.querySelector(".copyright");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
 
-if (copyright) {
-    copyright.innerHTML =
-        `© ${new Date().getFullYear()} TOMAN Interactive. All rights reserved.`;
-}
+    if (loginTab && signupTab && loginForm && signupForm) {
 
+        loginTab.addEventListener("click", function () {
 
-/* ==============================
-   5. INITIALIZATION
-================================ */
+            loginTab.classList.add("active");
+            signupTab.classList.remove("active");
 
-console.log("TOMAN INTERACTIVE website loaded successfully!");
+            loginForm.hidden = false;
+            signupForm.hidden = true;
 
+        });
 
-/* ==============================
-   6. LOGIN / SIGNUP FUNCTIONALITY
-================================ */
+        signupTab.addEventListener("click", function () {
 
-const authModal = document.getElementById("authModal");
-const openAuth = document.getElementById("openAuth");
-const closeAuth = document.getElementById("closeAuth");
+            signupTab.classList.add("active");
+            loginTab.classList.remove("active");
 
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
+            signupForm.hidden = false;
+            loginForm.hidden = true;
 
-const loginForm = document.getElementById("loginForm");
-const signupForm = document.getElementById("signupForm");
+        });
 
-const authMessage = document.getElementById("authMessage");
-
-// Open modal
-openAuth.addEventListener("click", () => {
-    authModal.classList.add("show");
-    authMessage.textContent = "";
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-});
-
-// Close modal
-closeAuth.addEventListener("click", () => {
-    authModal.classList.remove("show");
-});
-
-// Close when clicking outside the box
-authModal.addEventListener("click", (event) => {
-    if (event.target === authModal) {
-        authModal.classList.remove("show");
     }
-});
 
-// Close with Escape key
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        authModal.classList.remove("show");
-    }
-});
 
-// Switch to Login
-loginTab.addEventListener("click", () => {
-    loginTab.classList.add("active");
-    signupTab.classList.remove("active");
+    // =========================
+    // SHOW / HIDE PASSWORD
+    // =========================
 
-    loginForm.hidden = false;
-    signupForm.hidden = true;
+    document.querySelectorAll(".toggle-password").forEach(function (button) {
 
-    authMessage.textContent = "";
-});
+        button.addEventListener("click", function () {
 
-// Switch to Signup
-signupTab.addEventListener("click", () => {
-    signupTab.classList.add("active");
-    loginTab.classList.remove("active");
+            const targetId = button.getAttribute("data-target");
+            const passwordInput = document.getElementById(targetId);
 
-    signupForm.hidden = false;
-    loginForm.hidden = true;
+            if (!passwordInput) return;
 
-    authMessage.textContent = "";
-});
+            if (passwordInput.type === "password") {
 
-// Demo Login
-loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+                passwordInput.type = "text";
+                button.textContent = "Hide";
 
-    authMessage.textContent =
-        "Demo only: Connect authentication to enable login.";
-});
+            } else {
 
-// Demo Signup
-signupForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+                passwordInput.type = "password";
+                button.textContent = "Show";
 
-    authMessage.textContent =
-        "Demo only: Connect a backend to create your account.";
-});
+            }
 
-/* ==============================
-   7. PASSWORD VISIBILITY
-================================ */
-
-const passwordToggles = document.querySelectorAll(".toggle-password");
-
-passwordToggles.forEach((button) => {
-
-    button.addEventListener("click", () => {
-
-        const passwordInput = document.getElementById(
-            button.dataset.target
-        );
-
-        const eyeIcon = button.querySelector("i");
-
-        const isHidden = passwordInput.type === "password";
-
-        passwordInput.type = isHidden ? "text" : "password";
-
-        eyeIcon.classList.toggle("fa-eye", !isHidden);
-        eyeIcon.classList.toggle("fa-eye-slash", isHidden);
-
-        button.setAttribute(
-            "aria-label",
-            isHidden ? "Hide password" : "Show password"
-        );
+        });
 
     });
+
+
+    // =========================
+    // LOGIN FORM
+    // =========================
+
+    if (loginForm) {
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert("Login form submitted successfully! Authentication is not connected yet.");
+
+            loginForm.reset();
+
+        });
+
+    }
+
+
+    // =========================
+    // SIGNUP FORM
+    // =========================
+
+    if (signupForm) {
+
+        signupForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert("Account form submitted successfully! Database connection is not configured yet.");
+
+            signupForm.reset();
+
+        });
+
+    }
 
 });
