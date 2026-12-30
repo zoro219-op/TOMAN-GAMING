@@ -1,213 +1,172 @@
-document.addEventListener("DOMContentLoaded", function () {
+/* =========================================================
+   TOMAN GAMING - shared behaviour for every page
+   ========================================================= */
 
-    // =========================
-    // THEME TOGGLE
-    // =========================
+const THEME_KEY = "toman-theme";
+const root = document.documentElement;
 
-    const themeToggle = document.getElementById("themeToggle");
+/* ---------- Active page highlighting ---------- */
+// Works out which file is open (index.html when the address ends in "/")
+// and marks the matching menu link.
+const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-    const savedTheme = localStorage.getItem("toman-theme") || "dark";
+document.querySelectorAll(".nav-link").forEach(function (link) {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
+});
 
-    document.documentElement.setAttribute("data-theme", savedTheme);
+/* ---------- Mobile menu ---------- */
+const menuToggle = document.getElementById("menuToggle");
+const siteNav = document.getElementById("siteNav");
 
-    if (themeToggle) {
-        themeToggle.textContent = savedTheme === "dark" ? "☀" : "☾";
+function setMenu(open) {
+  siteNav.classList.toggle("open", open);
+  menuToggle.textContent = open ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
 
-        themeToggle.addEventListener("click", function () {
+menuToggle.addEventListener("click", function () {
+  setMenu(!siteNav.classList.contains("open"));
+});
 
-            const currentTheme =
-                document.documentElement.getAttribute("data-theme");
+/* ---------- Dark / light theme ---------- */
+const themeToggle = document.getElementById("themeToggle");
 
-            const newTheme =
-                currentTheme === "dark" ? "light" : "dark";
+function currentTheme() {
+  return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
 
-            document.documentElement.setAttribute("data-theme", newTheme);
+function updateThemeLabel() {
+  themeToggle.setAttribute(
+    "aria-label",
+    currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme",
+  );
+}
 
-            localStorage.setItem("toman-theme", newTheme);
+themeToggle.addEventListener("click", function () {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch (error) {
+    // Storage is blocked (private mode): the theme still applies for this visit.
+  }
+  updateThemeLabel();
+});
 
-            themeToggle.textContent = newTheme === "dark" ? "☀" : "☾";
+updateThemeLabel();
 
-        });
-    }
+/* ---------- Login / Sign Up popup ---------- */
+const authModal = document.getElementById("authModal");
+const authOpen = document.getElementById("authOpen");
+const authClose = document.getElementById("authClose");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const tabs = document.querySelectorAll(".tab");
 
+function openAuth() {
+  setMenu(false);
+  authModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  authModal.querySelector("input:not([hidden])").focus();
+}
 
-    // =========================
-    // MOBILE NAVIGATION
-    // =========================
+function closeAuth() {
+  authModal.hidden = true;
+  document.body.style.overflow = "";
+  authOpen.focus();
+}
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+authOpen.addEventListener("click", openAuth);
+authClose.addEventListener("click", closeAuth);
 
-    if (menuToggle && navLinks) {
+// Clicking the dark area around the box closes the popup.
+authModal.addEventListener("click", function (event) {
+  if (event.target === authModal) {
+    closeAuth();
+  }
+});
 
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("open");
-        });
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !authModal.hidden) {
+    closeAuth();
+  }
+});
 
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("open");
-            });
-        });
+// Switch between the Login and Sign Up forms.
+tabs.forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    const showLogin = tab.dataset.tab === "login";
 
-    }
-
-
-    // =========================
-    // ACTIVE NAVIGATION LINK
-    // =========================
-
-    const currentPage =
-        window.location.pathname.split("/").pop() || "index.html";
-
-    document.querySelectorAll(".nav-links a").forEach(function (link) {
-
-        if (link.getAttribute("href") === currentPage) {
-            link.classList.add("active");
-        }
-
+    tabs.forEach(function (other) {
+      const selected = other === tab;
+      other.classList.toggle("active", selected);
+      other.setAttribute("aria-selected", String(selected));
     });
 
+    loginForm.hidden = !showLogin;
+    signupForm.hidden = showLogin;
+  });
+});
 
-    // =========================
-    // AUTHENTICATION POPUP
-    // =========================
+// Show or hide the password.
+document.querySelectorAll(".password-toggle").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const input = document.getElementById(button.dataset.target);
+    const show = input.type === "password";
 
-    const authOverlay = document.getElementById("authOverlay");
-    const closeAuth = document.getElementById("closeAuth");
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", String(show));
+  });
+});
 
-    const openAuthButtons =
-        document.querySelectorAll("[data-open-auth]");
+/* ---------- Form feedback ---------- */
+const toast = document.getElementById("toast");
+let toastTimer;
 
-    openAuthButtons.forEach(function (button) {
+function showToast(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toast.hidden = true;
+  }, 4000);
+}
 
-        button.addEventListener("click", function () {
+// The browser checks the required fields first; this only runs when they are valid.
+loginForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  showToast("Login form submitted successfully! Authentication is not connected yet.");
+  loginForm.reset();
+});
 
-            if (authOverlay) {
-                authOverlay.classList.add("show");
-            }
+signupForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  showToast("Account form submitted successfully! Database connection is not configured yet.");
+  signupForm.reset();
+});
 
-        });
+/* ---------- Questions (accordion) ---------- */
+// Opening one question closes the others in the same list.
+document.querySelectorAll(".faq-question").forEach(function (question) {
+  question.addEventListener("click", function () {
+    const wasOpen = question.getAttribute("aria-expanded") === "true";
 
-    });
+    question
+      .closest(".faq")
+      .querySelectorAll(".faq-question")
+      .forEach(function (other) {
+        other.setAttribute("aria-expanded", "false");
+        other.nextElementSibling.hidden = true;
+      });
 
-    if (closeAuth && authOverlay) {
-
-        closeAuth.addEventListener("click", function () {
-            authOverlay.classList.remove("show");
-        });
-
-        authOverlay.addEventListener("click", function (event) {
-
-            if (event.target === authOverlay) {
-                authOverlay.classList.remove("show");
-            }
-
-        });
-
+    if (!wasOpen) {
+      question.setAttribute("aria-expanded", "true");
+      question.nextElementSibling.hidden = false;
     }
-
-
-    // =========================
-    // LOGIN / SIGNUP TABS
-    // =========================
-
-    const loginTab = document.getElementById("loginTab");
-    const signupTab = document.getElementById("signupTab");
-
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
-
-    if (loginTab && signupTab && loginForm && signupForm) {
-
-        loginTab.addEventListener("click", function () {
-
-            loginTab.classList.add("active");
-            signupTab.classList.remove("active");
-
-            loginForm.hidden = false;
-            signupForm.hidden = true;
-
-        });
-
-        signupTab.addEventListener("click", function () {
-
-            signupTab.classList.add("active");
-            loginTab.classList.remove("active");
-
-            signupForm.hidden = false;
-            loginForm.hidden = true;
-
-        });
-
-    }
-
-
-    // =========================
-    // SHOW / HIDE PASSWORD
-    // =========================
-
-    document.querySelectorAll(".toggle-password").forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const targetId = button.getAttribute("data-target");
-            const passwordInput = document.getElementById(targetId);
-
-            if (!passwordInput) return;
-
-            if (passwordInput.type === "password") {
-
-                passwordInput.type = "text";
-                button.textContent = "Hide";
-
-            } else {
-
-                passwordInput.type = "password";
-                button.textContent = "Show";
-
-            }
-
-        });
-
-    });
-
-
-    // =========================
-    // LOGIN FORM
-    // =========================
-
-    if (loginForm) {
-
-        loginForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            alert("Login form submitted successfully! Authentication is not connected yet.");
-
-            loginForm.reset();
-
-        });
-
-    }
-
-
-    // =========================
-    // SIGNUP FORM
-    // =========================
-
-    if (signupForm) {
-
-        signupForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            alert("Account form submitted successfully! Database connection is not configured yet.");
-
-            signupForm.reset();
-
-        });
-
-    }
-
+  });
 });
